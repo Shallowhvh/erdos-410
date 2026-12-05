@@ -26,7 +26,7 @@ Corrections and counterexamples to any step are very welcome. Please open an iss
 
 ## Idea of the proof
 
-1. **Slow windows are rigid.** If eleven consecutive steps from $A=a_i$ grow by less than a factor $1+1/Y$, $Y=\max(11,2A^{1/14})$, then no term has a prime factor $\le Y$. The terms are odd, and since $\sigma(m)$ is odd for odd $m$ only when $m$ is a square, ten of them are perfect squares $s_j^2$. Size forces each root $s_j$ to have at most six prime factors, giving 23 possible exponent *profiles*.
+1. **Slow windows are rigid.** If eleven consecutive steps from $A=a_i$ grow by less than a factor $1+1/Y$, $Y=\max(11,2A^{1/14})$, then the first eleven terms $a_i,\ldots,a_{i+10}$ have all prime factors greater than $Y$. The first ten of those terms are odd squares. The size bound gives at most six prime factors per root, counted with multiplicity. Excluding prime-power roots at the first nine positions leaves 23 possible exponent profiles for the eight-edge graph check.
 2. **Local obstructions.** Factoring $\sigma(s^2)$ into cyclotomic values $\Phi_d(p)$, combined with prime-order congruences, quadratic residues mod 3, 5, 7, size bounds, and proved cases of the Nagell–Ljunggren equation ([Bugeaud–Mihăilescu](https://irma.math.unistra.fr/~bugeaud/travaux/PredaYann1.pdf), Theorem NL and Theorem 1), restricts which profile can follow which.
 3. **No long walk.** The resulting graph, with a few three- and four-step exclusions mod 5 and 7, has no walk of eight edges, so slow windows cannot exist. Then $a_{i+11}^{1/14}\ge a_i^{1/14}+1/168$, and $11\cdot168=1848$.
 
@@ -34,7 +34,7 @@ Corrections and counterexamples to any step are very welcome. Please open an iss
 
 ```bash
 python3 proof/check_graph.py           # layer counts; asserts no 8-edge walk
-cd lean && lake exe cache get && lake build   # prints the axioms used (standard only)
+(cd lean && lake exe cache get && lake build)   # prints the axioms used (standard only)
 python3 k15/sieve15.py                 # exponent-15 exploration (see below)
 ```
 
@@ -42,7 +42,7 @@ Lean output (`lean/Erdos410/Axioms.lean`): `walks_eight_empty`, `bound_of_blocks
 
 ## Exponent 15: a negative result
 
-At exponent 15 a root may have seven prime factors. The same local method then leaves **2-cycles** in the profile graph, for example $(1,1)\leftrightarrow(5,2)$ and $(1,1,1,1)\leftrightarrow(3,2,2)$, so no window length closes the argument. Using Bugeaud–Mihăilescu Theorem 1 reduces the 2-cycles from 24 to 14 but does not remove them ([`k15/sieve15.py`](k15/sieve15.py)). Going beyond exponent 14 appears to need a new idea.
+At exponent 15 a root may have seven prime factors. The same local method then leaves **2-cycles** in the profile graph, for example $(1,1)\leftrightarrow(5,2)$ and $(1,1,1,1)\leftrightarrow(3,2,2)$, so these local rules alone allow walks of arbitrary length. Using Bugeaud–Mihăilescu Theorem 1 reduces the 2-cycles from 24 to 14 ([`k15/sieve15.py`](k15/sieve15.py)). Whether actual iterates realize these cycles remains open in this analysis.
 
 ## Related work (checked December 4, 2026)
 
@@ -53,7 +53,7 @@ At exponent 15 a root may have seven prime factors. The same local method then l
 
 ## Use of AI
 
-This work was produced with substantial AI assistance:
+[@Shallowhvh](https://github.com/Shallowhvh) led the project, set the research targets, and coordinated the proof-development and review sessions. The work received substantial AI assistance.
 - **Gemini ("Neon")** wrote the drafts for exponents below 14, including the mod-7 return argument and the exponent-15 exploration.
 - **Codex with GPT-6.2 reviewers** produced the exponent-14 endpoint argument, the transition table, the constant, and `check_graph.py`.
 - **Claude (Anthropic)** independently audited the exponent-14 proof, verified the Nagell–Ljunggren citations against the source, did the literature search, wrote the Lean development, the exponent-15 rerun, and this write-up.
