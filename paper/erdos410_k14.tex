@@ -1,0 +1,284 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\usepackage[margin=1.1in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Om}{\Omega}
+\newcommand{\Ph}{\Phi}
+
+\title{A uniform polynomial lower bound for iterates of the sum-of-divisors function}
+\author{[Author names to be added]}
+\date{Draft of 4 December 2026}
+
+\begin{abstract}
+Let $\sigma$ be the sum-of-divisors function and $\sigma_k$ its $k$-fold iterate.
+We prove that $\sigma_k(n) > (k/1848)^{14}$ for every integer $n\ge 2$ and every $k\ge1$.
+The argument shows that eleven consecutive iterates without multiplicative growth
+$1+O(A^{-1/14})$ would form a chain of odd squares whose roots have only large prime
+factors and at most six of them; cyclotomic factorizations, residue conditions modulo
+$3,5,7$ and proved cases of the Nagell--Ljunggren equation rule out every such chain.
+Erd\H{o}s Problem~410, which asks whether $\sigma_k(n)^{1/k}\to\infty$, remains open.
+\end{abstract}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+For $n\ge 2$ let $a_0=n$ and $a_{j+1}=\sigma(a_j)$. Since $\sigma(m)\ge m+1$, trivially
+$a_k\ge n+k$. Van Wijngaarden asked, and Erd\H{o}s, Granville, Pomerance and Spiro
+recorded as problem (iii) of \cite{EGPS}, whether $a_k^{1/k}\to\infty$ for every $n$;
+this is Erd\H{o}s Problem~410 \cite{EP410}. It is open.
+
+\begin{theorem}\label{thm:main}
+For every integer $n\ge2$ and every $k\ge1$,
+\[
+a_k > \Bigl(\frac{k}{1848}\Bigr)^{14}.
+\]
+\end{theorem}
+
+This is a polynomial bound and does not approach the exponential scale relevant to
+Problem~410. Its interest is that it is uniform in $n$ and that it exhibits a rigid
+arithmetic obstruction to long stretches of slow growth. We are not aware of a uniform
+lower bound of this form in the literature; see Section~\ref{sec:lit}.
+
+\section{Slow windows}\label{sec:window}
+
+Fix $i\ge0$ and put
+\[
+A=a_i,\qquad x=A^{1/14},\qquad Y=\max(11,2x),\qquad R=\sqrt{A(1+1/Y)}.
+\]
+Call the window \emph{slow} if $a_{i+11}<A(1+1/Y)$.
+
+\begin{lemma}\label{lem:window}
+In a slow window the terms $a_i,\dots,a_{i+10}$ are odd and all their prime factors exceed $Y$.
+Moreover $a_{i+j}=s_j^2$ for $0\le j\le 9$, with $s_j<R$ and $\Om(s_j)\le 6$.
+\end{lemma}
+
+\begin{proof}
+If a prime $p\le Y$ divides $a_{i+j}$ with $0\le j\le 10$, then
+$a_{i+j+1}=\sigma(a_{i+j})\ge a_{i+j}(1+1/p)\ge A(1+1/Y)$, and monotonicity contradicts
+slowness. As $Y\ge 2$, the terms are odd. For odd $m$, $\sigma(m)$ is odd exactly when $m$ is
+a square, so $a_i,\dots,a_{i+9}$ are squares, being followed by odd terms. Each satisfies
+$s_j^2\le a_{i+10}<A(1+1/Y)=R^2$. Since $x^{14}=A$ and $x\le Y/2$,
+\[
+R\le (Y/2)^7\sqrt{12/11}<Y^7/100 .
+\]
+A root with seven prime factors, each $>Y$, would exceed $Y^7$.
+\end{proof}
+
+\section{Arithmetic inputs}\label{sec:inputs}
+
+\subsection{Nagell--Ljunggren}
+We use the following classical theorem in the form stated by Bugeaud and Mih\u{a}ilescu
+\cite[Theorem NL]{BM}: apart from
+$\frac{3^5-1}{3-1}=11^2$, $\frac{7^4-1}{7-1}=20^2$, $\frac{18^3-1}{18-1}=7^3$,
+the equation $\frac{x^m-1}{x-1}=y^q$ ($x,y>1$, $m>2$, $q\ge2$) has no solution if
+(i) $q=2$, (ii) $3\mid m$, (iii) $4\mid m$, or (iv) $q=3$ and $m\not\equiv5\pmod 6$.
+Their Theorem~1 \cite[Thm.~1]{BM} adds that for any other solution the least prime divisor
+of $m$ is at least $29$.
+
+For primes $p>Y\ge 11$ this gives: $\sigma(p^{2e})$ is never a square ($e\ge1$);
+$\Ph_3(p)$ is not a proper power; $\Ph_5(p),\Ph_7(p),\Ph_{11}(p)$ are not squares;
+$\Ph_7(p)$ is not a cube; and (from \cite[Thm.~1]{BM}) $\Ph_5(p)$ is not a proper power.
+Also $\Ph_9(p)=p^6+p^3+1$ lies strictly between $(p^3)^2$ and $(p^3+1)^2$.
+
+Consequently, in a slow window none of $s_0,\dots,s_8$ is a prime power (each is followed by
+a square), so the eight transitions $s_0\to s_1\to\dots\to s_8$ are between roots with at least
+two distinct primes, and each transition $s\to t$ is followed by a further rough square
+$u^2=\sigma(t^2)$.
+
+\subsection{Cyclotomic orders}
+For a root exponent $1,2,3,4,5$ the factor of $\sigma(s^2)$ contributed by $p$ is
+$\Ph_3(p)$, $\Ph_5(p)$, $\Ph_7(p)$, $\Ph_3(p)\Ph_9(p)$, $\Ph_{11}(p)$.
+If a prime $r>Y$ divides $\Ph_d(p)$ with $d\in\{3,5,7,9,11\}$, then $p$ has order $d$ modulo
+$r$, so $r\equiv1\pmod d$. If $r$ has exponent $e$ in $t$, its factor in $\sigma(t^2)$ is
+$\equiv 2e+1\pmod d$; since $\sigma(t^2)$ is rough, $d\nmid 2e+1$.
+
+\section{Profiles and the local table}\label{sec:table}
+
+The \emph{profile} of a root is its multiset of prime exponents, written as a digit string
+($31$ means $p^3q$). With $\Om\le6$ and at least two primes there are $23$ profiles. Write
+$P=22$, $H=33$, $T=222$, $C=31$, $D=221$, $E=2211$, $Q=32$, $S_m=1^m$.
+
+\begin{proposition}\label{prop:table}
+In a slow window, every transition $s\to t$ among $s_0,\dots,s_8$ obeys Table~\ref{tab:rows}.
+\end{proposition}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lll}
+\toprule
+Source & Permitted targets & Rule\\
+\midrule
+$S_2,S_3$ & $P,H$ & A\\
+$S_4,S_5,S_6$ & none & A\\
+$21,211,D,2111$ & $H$ & B\\
+$E,21111$ & none & B\\
+$C,311$ & $P,D,T,E$ & C\\
+$3111$ & none & C\\
+$41$ & $P$ & D\\
+$411$ & none & D\\
+$42,321$ & $E$ & D\\
+$51$ & $P,D,H,T,E$ & D\\
+$P$ & $S_2,C,H,S_4,411,3111,S_6$ & E\\
+$T$ & $C,S_4,411,3111,S_6$ & E\\
+$H$ & $P,2111,S_4,411,E,S_6$ & F\\
+$Q$ & all except $P,H,T,Q$ & G\\
+\bottomrule
+\end{tabular}
+\caption{Necessary conditions on transitions. The edge $T\to C$ is treated in Section~\ref{sec:TC}.}
+\label{tab:rows}
+\end{table}
+
+The proofs of rules A--G follow \texttt{REPORT.md}, Sections 3--4, and are reproduced in
+Appendix~\ref{app:rules}. Independently, an automated valuation sieve
+(Section~\ref{sec:computation}) derives a local table from necessary conditions alone; it
+differs from Table~\ref{tab:rows} in a few edges and gives the same conclusion.
+
+\section{Path restrictions}\label{sec:paths}
+
+\begin{lemma}\label{lem:paths}
+In a slow window the following root sequences cannot occur:
+\begin{enumerate}
+\item $P\to S_2\to P$ and $P\to H\to P$ \quad (mod $5$);
+\item $H\to 2111\to H$ \quad (mod $7$);
+\item $X\to P\to C$, $X\to P\to H$ and $X\to P\to S_2\to H$ for $X\in\{C,H\}$ \quad (mod $7$);
+\item $C\to T\to C$ \quad (mod $7$; Section~\ref{sec:TC}).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The primes of the middle root divide $\Ph_5$ values, hence are $1\bmod5$. The next term is
+$\Ph_3(z)\Ph_3(w)\equiv 3^2$ or $\Ph_7(u)\Ph_7(v)\equiv7^2$, i.e.\ $4\pmod5$, while a term of
+profile $P$ is a fourth power, $\equiv1\pmod5$.
+
+(2) All primes of $2111$ are $1\bmod7$, so the next term is $\equiv5\cdot3^3\equiv2\pmod7$,
+while a term of profile $H$ is a sixth power, $\equiv1\pmod 7$.
+
+(3) After $C=b^3c$ or $H$, both primes of $P=\ell^2r^2$ are $1\bmod7$: for $H$ every factor is
+a $\Ph_7$ value; for $C$, if $\Ph_7(b)$ used one target prime it would equal it (square and
+cube exclusions), but $\Ph_7(b)>Y^6$ while $\ell<\sqrt R/Y<Y^{5/2}$. Then
+$\sigma(\ell^4r^4)\equiv5^2\equiv4\pmod7$. A target $H$ needs $1$. A target $C=u^3v$ needs
+$v^2\equiv4$, so $v\equiv\pm2$; but the following rough square $\Ph_7(u)\Ph_3(v)$ forces
+$u\not\equiv1$, hence $\Ph_7(u)\equiv1$, and then $\Ph_3(v)$ must be a nonzero square mod $7$.
+The values of $\Ph_3(v)$ for $v\equiv1,\dots,6$ are $3,0,6,0,3,1$, forcing $v\equiv-1$.
+For $P\to S_2\to H$: two distinct non-square $\Ph_5$ values with product $z^2w^2$ must be
+$z$ and $zw^2$; both are $\equiv\Ph_5(1)=5\pmod7$, so $z\equiv5$, $w\equiv\pm1$, and
+$\Ph_3(z)\Ph_3(w)\equiv 2$ or $3\pmod 7$, whereas $H$ requires $1$.
+\end{proof}
+
+\section{The edge $T\to C$}\label{sec:TC}
+
+Let $s=(p_1p_2p_3)^2$ and $t=u^3v$. Write $\Ph_5(p_j)=u^{a_j}v^{b_j}$ with
+$\sum a_j=6$, $\sum b_j=2$. Since $F(z)=\Ph_5(z)/z^4$ is decreasing and
+$\max p_j<\sqrt s/Y^2$, the ratio of any two of these values is less than
+$(\max p_j/\min p_j)^4<s^2/Y^{12}<Y^2$. If $v^2$ sits in one factor, the other two are distinct odd
+powers of $u$ with ratio at least $u^2>Y^2$. Otherwise the two factors containing $v$ have
+$u$-exponents $h,h+1$ and the third is $u^{5-2h}$; $h=0$ gives $v=\Ph_5(p)>Y^4$ and
+$t>Y^7$, and $h=2$ gives $u>Y^4$. Hence, up to relabelling,
+\begin{equation}\label{eq:alloc}
+\Ph_5(p_1)=u^3,\qquad \Ph_5(p_2)=u^2v,\qquad \Ph_5(p_3)=uv .
+\end{equation}
+The first equation already contradicts \cite[Thm.~1]{BM}. We also give an argument using only
+Theorem NL, which excludes the return $C\to T\to C$. By Lemma~\ref{lem:paths}(3) applied to the
+square after $t$, $u\not\equiv1$ and $v\equiv-1\pmod 7$. The values of $\Ph_5(z)$ for
+$z\equiv1,\dots,6\pmod7$ are $5,3,2,5,4,1$. Since $u^3\equiv\pm1$, \eqref{eq:alloc} forces
+$p_1\equiv-1$, $u^3\equiv1$, $u\equiv2,4$, $\{uv,u^2v\}\equiv\{3,5\}$, and one of $p_2,p_3$ is
+$\equiv2\pmod7$. So at most one $p_j$ is $1\bmod7$. If the preceding root is $b^3c$, every prime
+of $\Ph_7(b)$ is $1\bmod 7$, so $\Ph_7(b)$ is a power of a single $p_j$ with exponent at most
+$4$, hence equal to $p_j>Y^6$, and $s>Y^{16}$, a contradiction.
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\begin{proposition}\label{prop:nopath}
+The directed graph of Table~\ref{tab:rows}, with the walks of Lemma~\ref{lem:paths} forbidden,
+has no walk with eight edges.
+\end{proposition}
+
+This is a finite check (Section~\ref{sec:computation}); a hand argument is in
+\texttt{REPORT.md}, Section~7. Since a slow window would give eight transitions
+$s_0\to\dots\to s_8$, there is no slow window: $a_{i+11}\ge A(1+1/Y)$ for all $i$.
+For $0\le z\le 1/11$, $(1+z)^{1/14}-1\ge \frac{z}{14}(12/11)^{-13/14}>\frac{11z}{168}$, so
+\[
+a_{i+11}^{1/14}-x\ \ge\ \frac{11x}{168\,Y}\ \ge\ \frac1{168},
+\]
+using $Y\le 11x$ (as $x>1$). Iterating over complete blocks,
+$a_k^{1/14}\ge a_0^{1/14}+\lfloor k/11\rfloor/168>1+\lfloor k/11\rfloor/168>k/1848$. \qed
+
+\section{Computation}\label{sec:computation}
+
+The script \texttt{proof/check\_graph.py} (Python 3, exact rational arithmetic, runtime about one
+second) (a) enumerates walks in the graph of Table~\ref{tab:rows}, and (b) builds an
+independent local table by enumerating valuation vectors of each cyclotomic factor over the
+target primes, discarding those that violate size bounds from $Y<r$, $t<Y^7/64$, the
+Nagell--Ljunggren exclusions, distinctness, prime orders, and quadratic residuosity of
+$\sigma(t^2)$ modulo $3,5,7,11$. Layer counts for walks of $0,\dots,8$ edges:
+
+\begin{center}
+\begin{tabular}{lccccccccc}
+\toprule
+& 0&1&2&3&4&5&6&7&8\\
+\midrule
+Hand table, $C\to T\to C$ allowed & 23&61&143&243&273&270&253&240&228\\
+Hand table & 23&61&142&236&243&192&102&35&0\\
+Valuation sieve & 23&54&134&187&187&140&74&20&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every forbidden walk of Lemma~\ref{lem:paths} except $P\to H\to P$ is needed: dropping any one
+of the others yields eight-edge walks in at least one of the two tables. A seven-edge walk
+survives, e.g.\ $Q\to S_2\to P\to C\to D\to H\to P\to S_2$; whether it is realizable by integers
+is unknown, so the block length $11$ may not be optimal.
+
+\subsection*{Lean formalization}
+The repository contains a Lean~4/Mathlib development (\texttt{lean/}) that machine-checks
+Lemma~\ref{lem:window}, the analytic step of Section~\ref{sec:proof}, and
+Proposition~\ref{prop:nopath} (by kernel evaluation), and assembles Theorem~\ref{thm:main}
+conditional on a single hypothesis \texttt{NoSlowWindow}: the arithmetic content of
+Sections~\ref{sec:table}--\ref{sec:TC}. That hypothesis is not yet formalized.
+
+\section{Related work}\label{sec:lit}
+
+As of 4 December 2026 the problem is listed as open \cite{EP410}, and its statement is
+formalized in \cite{FC}. EGPS \cite{EGPS} pose the question without a growth bound. A recent
+preprint of Yu \cite{Yu} proves that every block of $28$ iterates exceeding $131071^{17}$ contains
+a term with at least $23$ prime factors or a term divisible by an odd prime square; it gives no
+growth bound. We found no uniform polynomial lower bound in the sources checked. This is a
+bounded search, not a priority claim.
+
+\section*{Use of AI tools}
+This work was developed with substantial assistance from AI systems. Gemini (``Neon'') produced
+drafts for exponents below $14$, including the modulo-$7$ return argument. A Codex session with
+GPT-6.2 reviewers reconciled the proofs, derived the endpoint argument at $14$, the hand table,
+the constant $1848$, and the graph checker. Claude (Anthropic) audited the exponent-$14$ proof,
+reran the computations, verified the Nagell--Ljunggren statements against \cite{BM}, carried out
+the literature search and prepared this note. All claims remain the responsibility of the
+human authors.
+
+\appendix
+\section{Proofs of rules A--G}\label{app:rules}
+The complete proofs of rules A--G are given in \texttt{proof/REPORT.md}, Sections 3--4,
+of the accompanying repository, and will be transcribed here in a later version.
+
+% NOTE: volume/page data for [BM] and [CtR] are from memory and must be checked before circulation.
+\begin{thebibliography}{9}
+\bibitem{BM} Y.~Bugeaud and P.~Mih\u{a}ilescu, On the Nagell--Ljunggren equation
+$\frac{x^n-1}{x-1}=y^q$, \emph{Math. Scand.} \textbf{101} (2007), 177--183.
+\bibitem{CtR} G.~L.~Cohen and H.~J.~J.~te Riele, Iterating the sum-of-divisors function,
+\emph{Experiment. Math.} \textbf{5} (1996), 91--100.
+\bibitem{EGPS} P.~Erd\H{o}s, A.~Granville, C.~Pomerance and C.~Spiro, On the normal behavior of
+the iterates of some arithmetic functions, in \emph{Analytic Number Theory}, Birkh\"auser, 1990,
+165--204.
+\bibitem{EP410} T.~Bloom, Erd\H{o}s Problem \#410, \url{https://www.erdosproblems.com/410}.
+\bibitem{FC} Google DeepMind, Formal Conjectures, \texttt{FormalConjectures/ErdosProblems/410.lean}.
+\bibitem{Yu} Y.~Yu, Erd\H{o}s Problem 410: large 28-term blocks force $\ge 23$ prime factors or odd
+prime squares, Zenodo preprint, 2 December 2026, \url{https://zenodo.org/records/24763140}.
+\end{thebibliography}
+\end{document}
